@@ -1170,7 +1170,14 @@ def _moderate_prompt(
     translate_mode="none",
 ):
     if prompt is None or not str(prompt).strip():
-        raise ValueError("Qwen NSFW Guard requires a prompt.")
+        report = {
+            "blocked": False,
+            "categories": [],
+            "reason": "Empty prompt; NSFW text check skipped",
+        }
+        if translate_mode != "none":
+            report["translated_prompt"] = ""
+        return json.dumps(report)
     prompt_str = str(prompt)
     _validate_input_length(prompt_str)
 
